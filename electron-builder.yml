@@ -11,6 +11,9 @@ asarUnpack:
   - '**/*.node'
   - node_modules/active-win/**
 mac:
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
   category: public.app-category.productivity
   target:
     - dmg
