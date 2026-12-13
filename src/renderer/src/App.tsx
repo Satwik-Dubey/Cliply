@@ -1,6 +1,5 @@
-/** Top-level renderer: handles authentication, library data, and switching app views. */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { AuthStatus, Category, Item, SidebarData, SortKey, StorageStats, ThemeMode } from '@shared/types'
+import type { AuthStatus, Category, Item, SidebarData, SortKey, StorageStats } from '@shared/types'
 import { Setup, Unlock } from './components/AuthScreens'
 import { ItemList } from './components/ItemList'
 import { PasswordsView } from './components/PasswordsView'
@@ -8,14 +7,7 @@ import { PreviewPane } from './components/PreviewPane'
 import { SettingsView } from './components/SettingsView'
 import { Sidebar, type Filter, type View } from './components/Sidebar'
 import { useDebounced } from './hooks'
-
-export function applyTheme(theme: ThemeMode): void {
-  document.documentElement.dataset.theme = theme
-  localStorage.setItem('cliply-theme', theme)
-}
-
-const initialTheme = localStorage.getItem('cliply-theme')
-applyTheme(initialTheme === 'light' || initialTheme === 'dark' || initialTheme === 'system' ? initialTheme : 'dark')
+import { applyTheme } from './theme'
 
 const EMPTY_SIDEBAR: SidebarData = {
   counts: { all: 0, text: 0, link: 0, code: 0, image: 0, file: 0 },
@@ -39,7 +31,6 @@ function Library(): JSX.Element {
   const [paused, setPaused] = useState(false)
   const ticket = useRef(0)
 
-  // Ignore older responses when a fast filter or search change starts a newer load.
   const refresh = useCallback(async () => {
     const mine = ++ticket.current
     try {

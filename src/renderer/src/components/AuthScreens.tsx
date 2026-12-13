@@ -15,9 +15,13 @@ function Frame({ children }: { children: ReactNode }): JSX.Element {
       <div className="auth-card">
         <div className="logo">
         <svg className="logo-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="var(--accent-lime)" />
-          <rect x="10" y="7" width="11" height="12" rx="2.5" stroke="var(--accent-lime-text)" strokeWidth="2" opacity="0.45" />
-          <rect x="7" y="10" width="11" height="12" rx="2.5" fill="var(--accent-lime)" stroke="var(--accent-lime-text)" strokeWidth="2" />
+  <rect width="28" height="28" rx="8" fill="var(--accent-lime)" />
+  <path
+    d="M16.8 10.5L11.2 16.1C10.4 16.9 10.4 18.2 11.2 19C12 19.8 13.3 19.8 14.1 19L19.7 13.4C21.1 12 21.1 9.7 19.7 8.3C18.3 6.9 16 6.9 14.6 8.3L9 13.9C7 15.9 7 19.1 9 21.1C11 23.1 14.2 23.1 16.2 21.1L20.5 16.8"
+    stroke="var(--accent-lime-text)"
+    strokeWidth="2"
+    strokeLinecap="round"
+  />
         </svg>
         Cliply
       </div>

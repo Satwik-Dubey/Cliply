@@ -104,7 +104,7 @@ export function PreviewPane({ item, collections, onChanged }: Props): JSX.Elemen
         </form>
       </div>
 
-      {collections.length > 0 && (
+      {/* {collections.length > 0 && (
         <fieldset className="field">
           <legend>Collections</legend>
           {collections.map((c) => (
@@ -118,7 +118,7 @@ export function PreviewPane({ item, collections, onChanged }: Props): JSX.Elemen
             </label>
           ))}
         </fieldset>
-      )}
+      )} */}
     </aside>
   )
 }

@@ -59,7 +59,7 @@ export function Sidebar({ view, filter, data, storage, onView, onFilter, onCreat
     strokeWidth="2"
     strokeLinecap="round"
   />
-</svg>
+        </svg>
         Cliply
       </div>
       <div className="side-scroll">

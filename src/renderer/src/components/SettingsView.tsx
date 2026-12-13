@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import type { Insights, PlatformInfo, Settings, StorageStats } from '@shared/types'
 import { formatSize, TYPE_LABEL } from '../format'
+import { applyTheme, type Theme } from '../theme'
 
 const MIN_LENGTH = 8
+const THEMES = [['dark', 'Dark'], ['light', 'Light'], ['system', 'Match system']] as const
 const RETENTION = [[0, 'Keep forever'], [30, 'Delete after 30 days'], [90, 'Delete after 90 days'], [180, 'Delete after 6 months'], [365, 'Delete after 1 year']] as const
 const AUTO_LOCK = [[0, 'Never'], [5, 'After 5 minutes'], [15, 'After 15 minutes'], [30, 'After 30 minutes'], [60, 'After 1 hour']] as const
 const CLEAR = [[7, 'a week'], [30, '30 days'], [90, '90 days'], [365, 'a year']] as const
@@ -47,7 +49,9 @@ export function SettingsView({ onDataChanged }: { onDataChanged: () => void }): 
   if (!settings || !storage || !insights || !platform) return <main className="settings" />
 
   const update = async (patch: Partial<Settings>): Promise<void> => {
-    setSettings(await window.cliply.updateSettings(patch))
+    const next = await window.cliply.updateSettings(patch)
+    setSettings(next)
+    applyTheme(next.theme)
     await load()
     onDataChanged()
   }
@@ -79,6 +83,25 @@ export function SettingsView({ onDataChanged }: { onDataChanged: () => void }): 
   return (
     <main className="settings">
       <h1>Settings</h1>
+
+      <Section title="Appearance">
+        <label className="field">
+          <span>Theme</span>
+          <select
+            className="ghost"
+            value={settings.theme}
+            onChange={(e) => {
+              const theme = e.target.value as Theme
+              applyTheme(theme)
+              void update({ theme })
+            }}
+          >
+            {THEMES.map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+      </Section>
 
       <Section title="App password">
         <form className="stack" onSubmit={(e) => void changePassword(e)}>
