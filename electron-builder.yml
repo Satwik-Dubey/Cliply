@@ -1,0 +1,26 @@
+appId: com.cliply.app
+productName: Cliply
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - resources/**
+  - package.json
+asarUnpack:
+  - '**/*.node'
+  - node_modules/active-win/**
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+  extendInfo:
+    NSAppleEventsUsageDescription: Cliply uses System Events to paste into the app you were using.
+    NSDesktopFolderUsageDescription: Cliply imports screenshots that macOS saves to your Desktop.
+    NSDocumentsFolderUsageDescription: Cliply imports screenshots from the folder you choose.
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
