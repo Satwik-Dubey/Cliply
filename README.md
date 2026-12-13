@@ -4,6 +4,9 @@ A local clipboard and screenshot history for your desktop. Everything you copy o
 
 Built with Electron, React, TypeScript and an encrypted SQLite database. macOS first, with Windows support in the code.
 
+<img width="749" height="444" alt="image" src="https://github.com/user-attachments/assets/c445223d-d37f-4f2a-80e8-b4b8b182953b" />
+
+
 ## What it does
 
 - **Capture:** text, links, code, file paths and images from the clipboard, plus screenshots the OS saves as files (macOS screenshot folder).
