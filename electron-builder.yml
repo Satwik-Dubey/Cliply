@@ -11,7 +11,7 @@ asarUnpack:
   - '**/*.node'
   - node_modules/active-win/**
 mac:
-  identity: "-"
+  identity: null
   hardenedRuntime: false
   gatekeeperAssess: false
   category: public.app-category.productivity
@@ -27,3 +27,4 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+afterPack: ./scripts/adhoc-sign.js
