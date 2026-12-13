@@ -18,6 +18,8 @@
     "test:ui": "electron-vite build && node tests/ui/smoke.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "active-win": "^8.2.1",
     "adm-zip": "^0.5.16",
     "better-sqlite3-multiple-ciphers": "^11.7.0",
